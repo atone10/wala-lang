@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 22nd Birthday!</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fredoka:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --matcha-top: #8A9A5B;
+            --matcha-side: #708238;
+            --flame-color: #ff9d00;
+        }
+
+        body {
+            transition: background-color 1.5s ease-in-out;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow: hidden; /* Prevent scrolling */
+        }
+
+        .scene-dark {
+            background-color: #050505;
+        }
+
+        .scene-bright {
+            background-color: #fdf2f8; /* pink-50 */
+            background-image: radial-gradient(#fbcfe8 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .font-display { font-family: 'Fredoka', sans-serif; }
+        .font-handwriting { font-family: 'Caveat', cursive; }
+
+        /* Cake Styles */
+        .cake-top {
+            width: 280px;
+            height: 100px;
+            background: var(--matcha-top);
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: inset -10px -5px 15px rgba(0,0,0,0.1);
+        }
+
+        .cake-body {
+            width: 280px;
+            height: 80px;
+            background: var(--matcha-side);
+            position: absolute;
+            border-bottom-left-radius: 50% 30px;
+            border-bottom-right-radius: 50% 30px;
+            box-shadow: -15px 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .cake-plate {
+            width: 340px;
+            height: 120px;
+            background: #e5e7eb; /* gray-200 */
+            border-radius: 50%;
+            position: absolute;
+            bottom: 0;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Candle Styles */
+        .candle-stick {
+            width: 14px;
+            height: 50px;
+            background: linear-gradient(to right, #fca5a5, #f87171, #fca5a5);
+            border-radius: 4px;
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: inset -2px 0 5px rgba(0,0,0,0.1);
+        }
+        
+        .candle-number {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 40px;
+            color: #ef4444;
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-shadow: 2px 2px 0px #fff, -2px -2px 0px #fff, 2px -2px 0px #fff, -2px 2px 0px #fff;
+            z-index: 10;
+        }
+
+        .flame {
+            width: 20px;
+            height: 35px;
+            background: var(--flame-color);
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            transform-origin: bottom center;
+            box-shadow: 
+                0 0 20px #ff9d00,
+                0 0 40px #ff9d00,
+                0 0 60px #ff9d00;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 20;
+        }
+
+        .flame::after {
+            content: '';
+            width: 10px;
+            height: 20px;
+            background: white;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            bottom: 2px;
+            left: 5px;
+            opacity: 0.8;
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scale(1) rotate(-1deg); }
+            25% { transform: translateX(-50%) scale(1.05) rotate(2deg); }
+            50% { transform: translateX(-50%) scale(0.95) rotate(-2deg); }
+            75% { transform: translateX(-50%) scale(1.1) rotate(1deg); }
+        }
+
+        .animate-flicker {
+            animation: flicker 0.1s infinite alternate;
+        }
+
+        .flame.extinguished {
+            opacity: 0;
+            transform: translateX(-50%) scale(0);
+            box-shadow: none;
+        }
+
+        /* Scene Transitions */
+        #flash-overlay {
+            position: fixed;
+            inset: 0;
+            background: white;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 50;
+            transition: opacity 0.5s ease-out;
+        }
+        
+        .flash-active {
+            animation: flashBang 0.8s ease-out forwards;
+        }
+
+        @keyframes flashBang {
+            0% { opacity: 0; }
+            20% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-pop-in {
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Story Scene Animations */
+        .story-element {
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Overlay transition */
+        #scene3-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease-in-out;
+        }
+        #scene3-overlay.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Custom Scrollbar for Message */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #d1d5db; /* gray-300 */
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="scene-dark w-screen h-screen flex flex-col items-center justify-center relative" id="main-body">
+
+    <!-- Audio Track Setup -->
+    <!-- Make sure your audio is EXACTLY named taylor_swift_22.mp3 and is in the SAME folder -->
+    <audio id="bg-music" src="./taylor_swift_22.m4a" preload="auto"></audio>
+
+    <!-- Transition Flash Layer -->
+    <div id="flash-overlay"></div>
+
+    <!-- Typography for Scene 2 (Hidden initially) -->
+    <h1 id="celebration-text" class="font-display text-5xl md:text-7xl text-pink-500 text-center mt-12 opacity-0 hidden drop-shadow-lg absolute top-0 w-full z-30 pointer-events-none">
+        Happy 22nd Birthday!
+    </h1>
+
+    <!-- Cake Container (Present in Scene 1) -->
+    <div id="cake-scene" class="relative z-10 flex flex-col items-center mt-20 transition-opacity duration-500">
+        
+        <!-- The 3D Matcha Cake -->
+        <div class="relative w-[340px] h-[250px] flex justify-center group">
+            <!-- Shadow / Plate -->
+            <div class="cake-plate absolute bottom-0"></div>
+            
+            <!-- Cake Base -->
+            <div class="absolute bottom-[30px] w-[280px] h-[100px]">
+                <div class="cake-body absolute top-0"></div>
+            </div>
+            
+            <!-- Cake Top -->
+            <div class="cake-top absolute bottom-[80px]"></div>
+
+            <!-- Candles: 22 -->
+            <!-- First '2' -->
+            <div class="absolute bottom-[160px] left-[100px]">
+                <div class="candle-stick"></div>
+                <div class="candle-number">2</div>
+                <div class="flame animate-flicker candle-flame"></div>
+                <!-- Glowing effect around flame -->
+                <div class="absolute bottom-[40px] left-[50%] w-[60px] h-[60px] bg-yellow-500/20 rounded-full blur-xl transform -translate-x-1/2 pointer-events-none glow-layer"></div>
+            </div>
+
+            <!-- Second '2' -->
+            <div class="absolute bottom-[160px] right-[100px]">
+                <div class="candle-stick"></div>
+                <div class="candle-number">2</div>
+                <div class="flame animate-flicker candle-flame"></div>
+                 <!-- Glowing effect around flame -->
+                <div class="absolute bottom-[40px] left-[50%] w-[60px] h-[60px] bg-yellow-500/20 rounded-full blur-xl transform -translate-x-1/2 pointer-events-none glow-layer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Scene (Scene 2 Animation) -->
+    <div id="story-scene" class="hidden absolute inset-0 flex items-center justify-center z-20 w-full mt-10">
+        <div class="relative w-full max-w-3xl h-[350px] md:h-[400px]">
+            
+            <!-- Girl Character (Left) -->
+            <div id="character-girl" class="absolute bottom-0 left-[20%] md:left-[25%] -translate-x-1/2 flex flex-col items-center story-element">
+                <!-- Girl Stick Figure (Pink) -->
+                <svg width="150" height="220" viewBox="0 0 200 250" fill="none" class="z-10 drop-shadow-lg">
+                    <!-- Ponytail Base -->
+                    <path d="M 95 35 C 50 0, 20 50, 40 70 C 55 85, 75 65, 95 65 Z" fill="#EC4899"/>
+                    <!-- Ponytail Wisps -->
+                    <path d="M 40 65 Q 25 60 30 50" stroke="#EC4899" stroke-width="5" stroke-linecap="round" fill="none"/>
+                    <path d="M 45 70 Q 30 75 25 65" stroke="#EC4899" stroke-width="5" stroke-linecap="round" fill="none"/>
+                    <!-- Back Arm -->
+                    <path d="M 115 85 L 95 140" stroke="#EC4899" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Back Leg -->
+                    <path d="M 100 160 L 90 230 L 110 230" stroke="#EC4899" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Dress -->
+                    <path d="M 115 75 C 130 100, 140 150, 140 170 C 115 175, 85 170, 80 160 C 90 120, 100 90, 115 75 Z" fill="#EC4899"/>
+                    <!-- Head -->
+                    <circle cx="115" cy="50" r="26" fill="#EC4899"/>
+                    <!-- Front Leg -->
+                    <path d="M 120 165 L 130 230 L 150 230" stroke="#EC4899" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Front Arm -->
+                    <path d="M 115 85 L 145 115 L 175 115" stroke="#EC4899" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <!-- Boy Character (Right) -->
+            <div id="character-boy" class="absolute bottom-0 left-[80%] md:left-[75%] -translate-x-1/2 flex flex-col items-center story-element">
+                
+                <!-- Speech Bubble -->
+                <div id="speech-bubble" class="absolute -top-16 bg-white px-6 py-3 rounded-2xl shadow-xl text-pink-500 font-display text-xl md:text-2xl whitespace-nowrap opacity-0 transform scale-50 transition-all duration-500 z-30 border-2 border-pink-100">
+                    Happiest 22nd birthday!
+                    <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-b-2 border-r-2 border-pink-100 rotate-45"></div>
+                </div>
+
+                <!-- Boy Stick Figure (Blue) - Flipped to face Girl -->
+                <svg width="150" height="220" viewBox="0 0 200 250" fill="none" class="z-10 drop-shadow-lg" style="transform: scaleX(-1);">
+                    <!-- Back Arm -->
+                    <path d="M 100 85 L 80 140" stroke="#3B82F6" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Back Leg -->
+                    <path d="M 100 150 L 85 230 L 105 230" stroke="#3B82F6" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Torso -->
+                    <path d="M 100 75 L 100 150" stroke="#3B82F6" stroke-width="35" stroke-linecap="round"/>
+                    <!-- Head -->
+                    <circle cx="100" cy="50" r="28" fill="#3B82F6"/>
+                    <!-- Front Leg -->
+                    <path d="M 100 150 L 115 230 L 135 230" stroke="#3B82F6" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Front Arm -->
+                    <path d="M 100 85 L 130 115 L 160 115" stroke="#3B82F6" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <!-- Props Layer (Animated elements) -->
+            <!-- Prop 1: Mini Cake -->
+            <div id="prop-cake" class="absolute bottom-[100px] left-[80%] md:left-[75%] -translate-x-1/2 transition-all duration-[1200ms] ease-in-out z-30 opacity-0 scale-50">
+                <div class="w-20 h-20 drop-shadow-lg relative">
+                    <div class="w-16 h-4 bg-[#e5e7eb] rounded-full absolute bottom-0 left-2 shadow-lg"></div>
+                    <div class="w-14 h-10 bg-[var(--matcha-side)] rounded-b-md absolute bottom-2 left-3"></div>
+                    <div class="w-14 h-4 bg-[var(--matcha-top)] rounded-full absolute bottom-10 left-3 shadow-inner"></div>
+                </div>
+            </div>
+
+            <!-- Prop 2: Mini Card -->
+            <div id="prop-card" class="absolute bottom-[120px] left-[80%] md:left-[75%] -translate-x-1/2 transition-all duration-[1200ms] ease-in-out z-40 opacity-0 scale-50 hidden rotate-[-15deg]">
+                <div class="w-16 h-20 bg-pink-400 rounded shadow-xl border-[3px] border-white flex items-center justify-center">
+                    <div class="w-10 h-12 bg-[#fff5f8] rounded-sm flex items-center justify-center text-pink-300 font-bold text-[10px]">
+                        OPEN
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scene 1 Instructions -->
+    <div id="instructions" class="absolute bottom-12 flex flex-col items-center gap-4 z-20">
+        <p class="text-white/80 font-medium tracking-wide text-lg text-center px-4 animate-pulse">
+            Blow into your microphone (or tap the flames) to blow them out...
+        </p>
+        
+        <!-- Microphone Button/Status -->
+        <button id="mic-btn" class="bg-white/10 hover:bg-white/20 border border-white/30 rounded-full py-2 px-6 text-white text-sm transition-colors flex items-center gap-2 backdrop-blur-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+            <span id="mic-status">Enable Microphone</span>
+        </button>
+        <p id="mic-error" class="text-red-400 text-xs hidden">Microphone access denied. Tap candles instead.</p>
+    </div>
+
+    <!-- Scene 3: Personalized Card Overlay -->
+    <div id="scene3-overlay" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+        <!-- The Card -->
+        <div class="card-container w-full max-w-4xl h-[650px] max-h-[90vh] bg-[#fdfbf7] rounded-xl shadow-2xl flex flex-col md:flex-row overflow-hidden border border-[#e5e0d5]">
+            
+            <!-- Left Side: Message -->
+            <div class="w-full md:w-1/2 h-1/2 md:h-full p-6 md:p-8 flex flex-col border-b md:border-b-0 md:border-r border-[#e5e0d5] bg-[url('https://www.transparenttextures.com/patterns/cream-paper.png')] overflow-y-auto custom-scrollbar">
+                <h2 class="font-display text-2xl text-gray-700 mb-4 sticky top-0 bg-[#fdfbf7] pb-2 z-10 border-b border-gray-200/50">A Greetings for You</h2>
+                
+                <div class="flex-grow font-handwriting text-xl md:text-2xl text-gray-800 leading-relaxed whitespace-pre-line">
+Happiest 22nd birthday to my best friend! 🥺🤍
+
+Alam ko sobrang kabado bente tayo pareho para sa final defense natin, pero let's take a pause today because you deserve to be celebrated. Manifesting "THESIS DEFENDED" na 'to para sa atin—let's go, alam kong kayang-kaya natin 'to! Promise, babawi ako sa'yo ng isang bonggang celebration once we cross that finish line.
+
+I also want to take this moment to sincerely apologize. Alam ko naging mabigat 'yung past few days at pasensya na talaga kung may mga nagawa ako na nakasama ng loob mo. Thank you for your endless patience, for understanding, and most importantly, for still choosing to be my best friend despite my shortcomings. Sobrang thankful ako na ikaw ang kasama ko sa journey na 'to.
+
+I value you and our friendship so much, and I promise to take better care of our bond. Let's keep growing together. Enjoy your special day today, okay? Take care of yourself always. I got your back, palagi. Happy birthday! ✨
+                </div>
+            </div>
+
+            <!-- Right Side: Photo Memories -->
+            <div class="w-full md:w-1/2 h-1/2 md:h-full p-8 flex flex-col items-center justify-center bg-white relative">
+                <div class="w-full h-full border-2 border-gray-100 rounded-lg overflow-hidden shadow-sm p-3 bg-gray-50 flex items-center justify-center">
+                    
+                    <!-- INSERT YOUR IMAGE HERE -->
+                    <!-- Make sure your image is EXACTLY named your-photo.jpg and is in the SAME folder -->
+                    <img src="./your-photo.png" alt="Memory" class="w-full h-full object-contain rounded shadow-sm bg-white">
+                    
+                </div>
+                
+                <!-- Decorative Pin/Tape -->
+                <div class="absolute top-4 left-1/2 -translate-x-1/2 w-12 h-4 bg-white/60 backdrop-blur-sm shadow-sm rotate-2 border border-gray-200"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State management
+        let state = {
+            scene: 1,
+            micActive: false,
+            audioContext: null,
+            analyser: null,
+            microphone: null,
+            blowThreshold: 60, // Volume threshold to trigger blow
+            blowDetected: false
+        };
+
+        const elements = {
+            body: document.getElementById('main-body'),
+            cakeScene: document.getElementById('cake-scene'),
+            storyScene: document.getElementById('story-scene'),
+            speechBubble: document.getElementById('speech-bubble'),
+            propCake: document.getElementById('prop-cake'),
+            propCard: document.getElementById('prop-card'),
+            bgMusic: document.getElementById('bg-music'),
+            flames: document.querySelectorAll('.candle-flame'),
+            glows: document.querySelectorAll('.glow-layer'),
+            flashOverlay: document.getElementById('flash-overlay'),
+            instructions: document.getElementById('instructions'),
+            celebrationText: document.getElementById('celebration-text'),
+            scene3Overlay: document.getElementById('scene3-overlay'),
+            micBtn: document.getElementById('mic-btn'),
+            micStatus: document.getElementById('mic-status'),
+            micError: document.getElementById('mic-error')
+        };
+
+        // --- Microphone Logic ---
+        elements.micBtn.addEventListener('click', async () => {
+            if (state.micActive) return;
+            
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                setupAudioNodes(stream);
+                state.micActive = true;
+                
+                elements.micStatus.innerText = "Listening for blow...";
+                elements.micBtn.classList.add('border-green-400', 'text-green-400');
+                elements.micBtn.classList.remove('border-white/30', 'text-white');
+                elements.micError.classList.add('hidden');
+                
+                detectBlow();
+            } catch (err) {
+                console.error("Microphone error:", err);
+                elements.micError.classList.remove('hidden');
+            }
+        });
+
+        function setupAudioNodes(stream) {
+            state.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            state.analyser = state.audioContext.createAnalyser();
+            state.microphone = state.audioContext.createMediaStreamSource(stream);
+            
+            state.analyser.smoothingTimeConstant = 0.8;
+            state.analyser.fftSize = 1024;
+            
+            state.microphone.connect(state.analyser);
+        }
+
+        function detectBlow() {
+            if (state.blowDetected || state.scene !== 1) return;
+
+            const bufferLength = state.analyser.frequencyBinCount;
+            const dataArray = new Uint8Array(bufferLength);
+            
+            const checkVolume = () => {
+                if (state.blowDetected) return;
+                
+                state.analyser.getByteFrequencyData(dataArray);
+                
+                // Calculate average volume
+                let sum = 0;
+                for (let i = 0; i < bufferLength; i++) {
+                    sum += dataArray[i];
+                }
+                let average = sum / bufferLength;
+
+                if (average > state.blowThreshold) {
+                    extinguishCandles();
+                } else {
+                    requestAnimationFrame(checkVolume);
+                }
+            };
+            
+            checkVolume();
+        }
+
+        // Tap Fallback
+        elements.flames.forEach(flame => {
+            flame.addEventListener('click', extinguishCandles);
+        });
+
+        // --- Scene Transitions ---
+        function extinguishCandles() {
+            if (state.scene !== 1 || state.blowDetected) return;
+            state.blowDetected = true;
+            
+            // Cleanup audio context if active
+            if (state.audioContext && state.audioContext.state === 'running') {
+                state.audioContext.close();
+            }
+
+            // Animate flames going out
+            elements.flames.forEach(flame => {
+                flame.classList.remove('animate-flicker');
+                flame.classList.add('extinguished');
+                flame.style.pointerEvents = 'none';
+            });
+            
+            elements.glows.forEach(glow => {
+                glow.style.opacity = '0';
+                glow.style.transition = 'opacity 0.3s ease';
+            });
+
+            // Hide instructions
+            elements.instructions.style.opacity = '0';
+            elements.instructions.style.pointerEvents = 'none';
+
+            // Wait a moment in the dark, then transition to Scene 2
+            setTimeout(transitionToScene2, 800);
+        }
+
+        function transitionToScene2() {
+            state.scene = 2;
+            
+            // Trigger Flash
+            elements.flashOverlay.classList.add('flash-active');
+            
+            // Hide Scene 1 Cake, Show Story Scene
+            setTimeout(() => {
+                elements.cakeScene.classList.add('hidden');
+                elements.storyScene.classList.remove('hidden');
+            }, 100);
+
+            // Change body classes
+            elements.body.classList.remove('scene-dark');
+            elements.body.classList.add('scene-bright');
+
+            // Show Celebration Typography
+            elements.celebrationText.classList.remove('hidden');
+            setTimeout(() => {
+                elements.celebrationText.classList.add('animate-pop-in');
+            }, 100);
+            
+            // Play Audio (Standard HTML5 Audio)
+            elements.bgMusic.volume = 0.6;
+            let playPromise = elements.bgMusic.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(error => {
+                    console.log("Audio autoplay prevented. Standard browser policy.", error);
+                });
+            }
+
+            // Show Speech Bubble and Cake at Boy's position after a short delay
+            setTimeout(() => {
+                elements.speechBubble.classList.remove('opacity-0', 'scale-50');
+                elements.speechBubble.classList.add('opacity-100', 'scale-100');
+
+                elements.propCake.classList.remove('opacity-0', 'scale-50');
+                elements.propCake.classList.add('opacity-100', 'scale-100');
+            }, 600);
+
+            // Schedule the action: Handing over the cake
+            setTimeout(passCake, 3500);
+        }
+
+        // --- Scene 2 Animation Sequence ---
+
+        function passCake() {
+            // Hide speech bubble
+            elements.speechBubble.classList.remove('opacity-100', 'scale-100');
+            elements.speechBubble.classList.add('opacity-0', 'scale-50');
+
+            // Move Cake from Boy (Right) to Girl (Left)
+            elements.propCake.classList.remove('left-[80%]', 'md:left-[75%]');
+            // Adding translate offset so it looks like the girl is holding it at her side
+            elements.propCake.classList.add('left-[20%]', 'md:left-[25%]', 'translate-x-[10px]', 'translate-y-[-10px]');
+
+            // Schedule handing over the card
+            setTimeout(passCard, 1500);
+        }
+
+        function passCard() {
+            // Reveal Card at Boy's position
+            elements.propCard.classList.remove('hidden');
+            // Trigger reflow to ensure transition works after removing hidden class
+            void elements.propCard.offsetWidth;
+            
+            elements.propCard.classList.remove('opacity-0', 'scale-50');
+            elements.propCard.classList.add('opacity-100', 'scale-100');
+
+            // Move Card from Boy (Right) to Girl (Left)
+            setTimeout(() => {
+                elements.propCard.classList.remove('left-[80%]', 'md:left-[75%]', 'rotate-[-15deg]');
+                elements.propCard.classList.add('left-[20%]', 'md:left-[25%]', 'translate-x-[50px]', 'translate-y-[10px]', 'rotate-[15deg]');
+                
+                // Wait 3 seconds, then show the large card (Scene 3)
+                setTimeout(transitionToScene3, 3000);
+            }, 800);
+        }
+
+        // --- Scene 3 Logic ---
+        function transitionToScene3() {
+            state.scene = 3;
+            elements.scene3Overlay.classList.add('visible');
+        }
+
+    </script>
+</body>
+</html>
